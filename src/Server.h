@@ -7,12 +7,16 @@
 #include <mutex>
 #include <memory>
 #include <string>
+#include <atomic>
+#include <chrono>
 
 class Server
 {
 public:
+	~Server();
 	void init();
 	void run();
+	void stop();
 	void listen(sf::TcpSocket& c_socket);
 	void relay(std::string buffer, sf::TcpSocket& c_socket);
 	void input();
@@ -23,6 +27,6 @@ private:
 
 	std::unique_ptr<sf::TcpListener> listener;
 
-	bool running = true;
+	std::atomic<bool> running = true;
 	std::mutex mutex;
 };
