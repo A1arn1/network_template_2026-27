@@ -13,6 +13,7 @@ public:
 	void connect();
 	void input();
 	void run();
+	void stop();
 	std::atomic<bool> running = false;
 	std::atomic<bool> connected = false;
 
